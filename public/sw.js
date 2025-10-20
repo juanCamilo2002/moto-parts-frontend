@@ -1,26 +1,2 @@
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open("static-cache-v1").then((cache) => {
-      return cache.addAll([
-        "/",
-        "/manifest.json",
-        "/favicon.ico",
-        "/icons/icon-192x192.png",
-        "/icons/icon-512x512.png",
-      ]);
-    })
-  );
-});
-
-self.addEventListener("fetch", (event) => {
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      return (
-        cachedResponse ||
-        fetch(event.request).catch(() =>
-          caches.match("/offline.html") // opcional
-        )
-      );
-    })
-  );
-});
+if(!self.define){let e,s={};const n=(n,a)=>(n=new URL(n+".js",a).href,s[n]||new Promise(s=>{if("document"in self){const e=document.createElement("script");e.src=n,e.onload=s,document.head.appendChild(e)}else e=n,importScripts(n),s()}).then(()=>{let e=s[n];if(!e)throw new Error(`Module ${n} didn’t register its module`);return e}));self.define=(a,c)=>{const i=e||("document"in self?document.currentScript.src:"")||location.href;if(s[i])return;let t={};const r=e=>n(e,i),o={module:{uri:i},exports:t,require:r};s[i]=Promise.all(a.map(e=>o[e]||r(e))).then(e=>(c(...e),t))}}define(["./workbox-5a2c7cc7"],function(e){"use strict";self.addEventListener("message",e=>{e.data&&"SKIP_WAITING"===e.data.type&&self.skipWaiting()}),e.precacheAndRoute([{url:"file.svg",revision:"d09f95206c3fa0bb9bd9fefabfd0ea71"},{url:"globe.svg",revision:"2aaafa6a49b6563925fe440891e32717"},{url:"icon-192x192.png",revision:"944e6acef173464461e980dfa7993b74"},{url:"icon-512x512.png",revision:"43149f746f16a26249925a0ab7dc2193"},{url:"next.svg",revision:"8e061864f388b47f33a1c3780831193e"},{url:"service-worker.js",revision:"270c07e557985f8bb3d3a0b0cc8619f8"},{url:"vercel.svg",revision:"c0af2f507b369b085b35ef4bbe3bcf1e"},{url:"window.svg",revision:"a2760511c65806022ad20adf74370ff3"}],{}),e.cleanupOutdatedCaches(),e.registerRoute(({request:e,url:s})=>"navigate"===e.mode&&!s.pathname.startsWith("/_next"),new e.NetworkFirst({cacheName:"next-pages-cache",networkTimeoutSeconds:3,plugins:[new e.ExpirationPlugin({maxEntries:30,maxAgeSeconds:604800}),new e.CacheableResponsePlugin({statuses:[0,200]})]}),"GET"),e.registerRoute(({url:e})=>e.pathname.startsWith("/_next/static/"),new e.CacheFirst({cacheName:"next-static-cache",plugins:[new e.CacheableResponsePlugin({statuses:[0,200]}),new e.ExpirationPlugin({maxEntries:100,maxAgeSeconds:2592e3})]}),"GET"),e.registerRoute(({request:e})=>"style"===e.destination||"script"===e.destination||"worker"===e.destination,new e.StaleWhileRevalidate({cacheName:"assets-cache",plugins:[new e.CacheableResponsePlugin({statuses:[0,200]})]}),"GET"),e.registerRoute(({request:e})=>"image"===e.destination,new e.CacheFirst({cacheName:"images-cache",plugins:[new e.ExpirationPlugin({maxEntries:60,maxAgeSeconds:2592e3}),new e.CacheableResponsePlugin({statuses:[0,200]})]}),"GET"),e.registerRoute(({url:e})=>e.pathname.endsWith("manifest.webmanifest")||e.pathname.endsWith("favicon.ico"),new e.CacheFirst({cacheName:"pwa-manifest-cache",plugins:[new e.CacheableResponsePlugin({statuses:[0,200]})]}),"GET"),e.registerRoute(({url:e})=>e.pathname.includes("_next/webpack-hmr")||e.pathname.includes("webpack-hmr"),new e.NetworkOnly({cacheName:"hmr-ignore-cache",plugins:[]}),"GET")});
+//# sourceMappingURL=sw.js.map

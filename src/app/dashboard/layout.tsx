@@ -1,7 +1,8 @@
+'use client'
 import DashboardLayout from '@/components/DashboardLayout'
 import ProtectedRoute from '@/components/ProtectedRoute'
-import { Metadata, Viewport } from 'next';
-import React, { ReactNode } from 'react'
+import { setupOfflineSync } from '@/lib/utils/syncOffline'
+import React, { ReactNode, useEffect } from 'react'
 
 
 interface Props {
@@ -10,6 +11,9 @@ interface Props {
 
 
 const DashboardLayoutComponent = ({ children }: Props) => {
+    useEffect(() => {
+        setupOfflineSync();
+    }, []);
     return (
         <ProtectedRoute>
             <DashboardLayout>

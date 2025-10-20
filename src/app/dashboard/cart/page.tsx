@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useCartStore } from "@/modules/cart/stores/cartStore";
-import { useProductsStore } from "@/modules/products/store/productsStore";
-import { useCustomersStore } from "@/modules/customers/stores/customersStore";
+import { useProductsStore } from "@/modules/products/store/product.store";
+import { useCustomersStore } from "@/modules/customers/stores/customers.store";
 import {
   Card,
   CardContent,
@@ -183,7 +183,7 @@ export default function CartPage() {
                       value={item.quantity}
                       onChange={(e) =>
                         handleQuantityChange(
-                          item.product.id,
+                          item.product.id!,
                           Math.max(0, Number(e.target.value))
                         )
                       }
@@ -196,7 +196,7 @@ export default function CartPage() {
 
                     <IconButton
                       color="error"
-                      onClick={() => handleRemoveItem(item.product.id)}
+                      onClick={() => handleRemoveItem(item.product.id!)}
                       sx={{ mt: 1 }}
                     >
                       <DeleteIcon />

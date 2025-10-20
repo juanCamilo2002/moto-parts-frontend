@@ -19,8 +19,8 @@ export const productsService = {
     return res.data;
   },
 
-  update: async (data: Product) => {
-    const res = await api.patch(baseUrl, data);
+  update: async (id: number, data: Product) => {
+    const res = await api.patch(baseUrl + id , data);
     return res.data
   },
 

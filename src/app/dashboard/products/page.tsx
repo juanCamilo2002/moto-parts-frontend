@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useProductsStore } from "@/modules/products/store/productsStore";
+import { useProductsStore } from "@/modules/products/store/product.store";
 
 import Grid from "@mui/material/Grid";
 import {
