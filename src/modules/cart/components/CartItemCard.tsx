@@ -13,7 +13,7 @@ export const CartItemCard = ({ item }: Props) => {
 
   const handleUpdateQuantity = (newQuantity: number) => {
     if (!cart) return;
-    addItemToCart(cart.id, item.product.id, newQuantity);
+    addItemToCart(cart.id, item.product.id!, newQuantity);
   }
   return (
     <Card variant="outlined" className="mb-3">

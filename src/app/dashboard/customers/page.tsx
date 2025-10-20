@@ -16,13 +16,12 @@ import {
   Divider,
 } from "@mui/material";
 import { Add, Person, Business, Email, Phone } from "@mui/icons-material";
-import { useCustomersStore } from "@/modules/customers/stores/customersStore";
+import { useCustomersStore } from "@/modules/customers/stores/customers.store";
 import { Customer } from "@/types";
 
 
 export default function CustomersPage() {
-  const { customers, activeCustomer, fetchCustomers, setActiveCustomer, addCustomer, loading } =
-    useCustomersStore();
+  const { customers, activeCustomer, fetchCustomers, setActiveCustomer, addCustomer, loading } = useCustomersStore();
 
   const [openDialog, setOpenDialog] = useState(false);
   const [newCustomer, setNewcustomer] = useState<Customer>({

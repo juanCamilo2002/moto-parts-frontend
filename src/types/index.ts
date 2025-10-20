@@ -10,7 +10,7 @@ export interface Category {
 }
 
 export interface Product {
-    id: number;
+    id?: number;
     brand: Brand;
     category: Category;
     name: string;
@@ -20,11 +20,14 @@ export interface Product {
     stock: number;
     created_at: string;
     created_by: number;
+    synced?: boolean;
+    _deleted?: boolean;
 }
 
 
 export interface Customer {
   id?: number;
+  localId?: number;
   customer_type: string,
   first_name: string;
   last_name: string;
@@ -35,6 +38,8 @@ export interface Customer {
   email: string;
   created_at?: string;
   seller?: number;
+  synced?: boolean;
+  _deleted?: boolean;
 }
 
 export interface CartItem {
