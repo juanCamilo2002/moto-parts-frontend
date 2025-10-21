@@ -4,24 +4,24 @@ export interface Brand {
 }
 
 export interface Category {
-    id: number;
-    name: string;
-    description: string;
+  id: number;
+  name: string;
+  description: string;
 }
 
 export interface Product {
-    id?: number;
-    brand: Brand;
-    category: Category;
-    name: string;
-    description: string;
-    price: number;
-    image?: string;
-    stock: number;
-    created_at: string;
-    created_by: number;
-    synced?: boolean;
-    _deleted?: boolean;
+  id?: number;
+  brand: Brand;
+  category: Category;
+  name: string;
+  description: string;
+  price: number;
+  image?: string;
+  stock: number;
+  created_at: string;
+  created_by: number;
+  synced?: boolean;
+  _deleted?: boolean;
 }
 
 
@@ -50,10 +50,13 @@ export interface CartItem {
 
 export interface Cart {
   id: number;
+  localId?: number;
   customer: Customer;
   items_detail: CartItem[];
   is_active: boolean;
   created_at: string;
+  synced: boolean;
+  _checkoutPending?: boolean;
 }
 
 export interface OrderItem {
@@ -71,4 +74,5 @@ export interface Order {
   total: number;
   status: string;
   created_at: string;
+  synced?: boolean;
 }
