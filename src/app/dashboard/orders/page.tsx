@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useOrderStore } from "@/modules/orders/stores/ordersStore";
+import { useOrderStore } from "@/modules/orders/stores/order.store";
 import {
   Typography,
   Card,
